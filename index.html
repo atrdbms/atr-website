@@ -116,6 +116,29 @@
   .home-stats b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.8rem;line-height:1.1;color:var(--amber-dk)}
   .home-stats span{font-size:.85rem;color:var(--muted)}
   @media (max-width:640px){.home-stats{grid-template-columns:1fr 1fr}}
+
+  /* Live data */
+  .live-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .live-pill{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1E7A46}
+  .live-pill i{width:9px;height:9px;border-radius:50%;background:#22A35A;box-shadow:0 0 0 0 rgba(34,163,90,.6);animation:lvpulse 1.8s infinite}
+  @keyframes lvpulse{70%{box-shadow:0 0 0 8px rgba(34,163,90,0)}100%{box-shadow:0 0 0 0 rgba(34,163,90,0)}}
+  .live-meta{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+  .live-meta button{font:inherit;font-weight:600;color:var(--amber-dk);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .live-meta button:disabled{opacity:.5;cursor:wait}
+  .live-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  .lv-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;transition:opacity .2s}
+  .lv-card h3{display:flex;align-items:center;gap:8px;font-family:Inter,sans-serif;font-size:.95rem;font-weight:700;color:var(--ink-2);margin:0 0 10px}
+  .lv-card h3 svg{width:20px;height:20px;color:var(--amber)}
+  .lv-big{font-family:Fraunces,Georgia,serif;font-size:2.2rem;line-height:1.05;color:var(--amber-dk);font-variant-numeric:tabular-nums}
+  .lv-lbl{font-size:.88rem;color:var(--muted);margin-bottom:8px}
+  .lv-list{list-style:none;padding:0;margin:0 0 10px;flex:1}
+  .lv-list li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:.88rem;color:var(--ink-2)}
+  .lv-list li:last-child{border-bottom:0}
+  .lv-list b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+  .lv-src{font-size:.75rem;color:#1E7A46}
+  .lv-src.static{color:var(--muted)}
+  .lv-card.loading .lv-big{opacity:.45}
+  .lv-card.err .lv-src{color:#A33B1F}
   /* Measures list */
   .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
   .measure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
@@ -242,6 +265,7 @@
 <nav class="main" aria-label="Main">
   <div class="wrap">
     <a href="#home">Home</a>
+    <a href="#live">Live data</a>
     <a href="#tigers">Tigers</a>
     <a href="#prey">Prey</a>
     <a href="#plastic">Plastic clean-up</a>
@@ -267,6 +291,27 @@
       <div><b>2,611</b><span>sq km reserve area</span></div>
       <div><b>11.76</b><span>prey animals per sq km</span></div>
     </div>
+  </div>
+</section>
+
+<!-- LIVE DATA (read-only, from ATR DBMS Google Sheets; see assets/live-data.js) -->
+<section id="live">
+  <div class="wrap">
+    <div class="live-head">
+      <div class="sec-head" style="margin:0"><div class="ic"><svg><use href="#i-db"/></svg></div><div><div class="num"><span class="live-pill"><i></i>Live from ATR DBMS</span></div><h2>Reserve at a glance</h2></div></div>
+      <div class="live-meta"><span id="liveAsof">Loading the latest figures…</span><button type="button" id="liveRefresh">Refresh</button></div>
+    </div>
+    <div class="live-grid">
+      <article class="lv-card loading" id="live-tiger"><h3><svg><use href="#i-tiger"/></svg>Tiger monitoring</h3><div class="lv-big">42</div><div class="lv-lbl">tigers, 2025-26 camera-trap survey</div><ul class="lv-list"><li><span>Adult females</span><b>18</b></li><li><span>Up from</span><b>7 in 2017-18</b></li></ul><div class="lv-src static">Published survey figure · records are staff-only</div></article>
+      <article class="lv-card loading" id="live-water"><h3><svg><use href="#i-water"/></svg>Water grid</h3><div class="lv-big">…</div><div class="lv-lbl">water structures mapped</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+      <article class="lv-card loading" id="live-staff"><h3><svg><use href="#i-people"/></svg>Staff details</h3><div class="lv-big">–</div><div class="lv-lbl">staff records are kept on the staff-only portal</div><ul class="lv-list"></ul><div class="lv-src static">Staff-only module · no personal details shown</div></article>
+      <article class="lv-card loading" id="live-camps"><h3><svg><use href="#i-map"/></svg>Base camps</h3><div class="lv-big">…</div><div class="lv-lbl">base camps in the reserve</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+      <article class="lv-card loading" id="live-fire"><h3><svg><use href="#i-leaf"/></svg>Forest fires</h3><div class="lv-big">…</div><div class="lv-lbl">fire incidents attended</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+      <article class="lv-card loading" id="live-civil"><h3><svg><use href="#i-shield"/></svg>Civil works</h3><div class="lv-big">…</div><div class="lv-lbl">civil works recorded</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+      <article class="lv-card loading" id="live-rofr"><h3><svg><use href="#i-heart"/></svg>RoFR</h3><div class="lv-big">…</div><div class="lv-lbl">forest rights titles (RoFR)</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+      <article class="lv-card loading" id="live-patrol"><h3><svg><use href="#i-paw"/></svg>Patrolling</h3><div class="lv-big">…</div><div class="lv-lbl">foot patrols logged (M-STrIPES)</div><ul class="lv-list"></ul><div class="lv-src">Live from Google Sheet</div></article>
+    </div>
+    <p class="note">These figures are read straight from the ATR DBMS Google Sheets each time the page opens, so they change as field staff add records. This page only reads totals: it never changes the sheets, and it shows no names, phone numbers or exact locations.</p>
   </div>
 </section>
 
@@ -596,5 +641,6 @@
   ['home','tigers','prey','plastic','jute','health','gallery','about'].forEach(id=>io.observe($(id)));
 })();
 </script>
+<script src="assets/live-data.js?v=20261214"></script>
 </body>
 </html>
