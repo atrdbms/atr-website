@@ -152,14 +152,16 @@
         lines: [["Land under titles", fmt(num(t[1]), 1) + " acres"], ["Habitations", fmt(groups(hab).length)], ["Mandals", fmt(groups(man).length)]] });
     },
     async patrol() {
-      const s = SOURCES.patrol, c = await cols(s, { id: ["Patrol Id", "Patrol ID"], km: ["Patrol Distance"], beat: ["Beat"] });
-      const [tot, beats] = await Promise.all([
-        gq(s, `select count(${c.id}), sum(${c.km})`),
-        gq(s, `select ${c.beat}, count(${c.id}) where ${c.beat} is not null group by ${c.beat}`),
-      ]);
-      const t = body(tot)[0] || [];
-      card("patrol", { big: fmt(num(t[0])), label: "foot patrols logged (M-STrIPES)",
-        lines: [["Distance patrolled", fmt(num(t[1]), 0) + " km"], ["Beats covered", fmt(groups(beats).length)]] });
+      // Latest month and latest year only (Month column is a date).
+      const s = SOURCES.patrol, c = await cols(s, { m: ["Month"], id: ["Patrol Id", "Patrol ID"], km: ["Patrol Distance"] });
+      const rows = body(await gq(s, `select year(${c.m}), month(${c.m}), count(${c.id}), sum(${c.km}) where ${c.m} is not null group by year(${c.m}), month(${c.m}) order by year(${c.m}) desc, month(${c.m}) desc`))
+        .map((r) => [num(r[0]), num(r[1]), num(r[2]), num(r[3])]).filter((r) => r[0] > 2000);
+      if (!rows.length) throw new Error("no rows");
+      const [y, m, n, km] = rows[0];
+      const yr = rows.filter((r) => r[0] === y), yN = yr.reduce((a, r) => a + r[2], 0), yKm = yr.reduce((a, r) => a + r[3], 0);
+      const mName = new Date(y, m, 1).toLocaleString("en-IN", { month: "long" });
+      card("patrol", { big: fmt(n), label: `foot patrols in ${mName} ${y} (M-STrIPES)`,
+        lines: [[`Distance, ${mName} ${y}`, fmt(km, 0) + " km"], [`Patrols in ${y}`, fmt(yN)], [`Distance in ${y}`, fmt(yKm, 0) + " km"]] });
     },
   };
 
