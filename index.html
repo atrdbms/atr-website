@@ -139,6 +139,24 @@
   .lv-src.static{color:var(--muted)}
   .lv-card.loading .lv-big{opacity:.45}
   .lv-card.err .lv-src{color:#A33B1F}
+
+  /* Live data: one colour per module */
+  #live .lv-card{padding:0;overflow:hidden;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);background:var(--t);box-shadow:0 6px 18px rgba(28,26,23,.08)}
+  #live .lv-card h3{margin:0;padding:10px 16px;background:var(--c);color:#fff;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+  #live .lv-card h3 svg{color:#fff}
+  #live .lv-big{padding:12px 16px 0;color:var(--c)}
+  #live .lv-lbl{padding:0 16px;color:var(--ink-2)}
+  #live .lv-list{padding:0 16px}
+  #live .lv-list li{border-bottom-color:color-mix(in srgb,var(--c) 25%,transparent)}
+  #live .lv-src{padding:8px 16px;background:rgba(255,255,255,.6);border-top:1px solid color-mix(in srgb,var(--c) 20%,transparent)}
+  #live-tiger{--c:#C9651A;--t:#FCEBDD}
+  #live-water{--c:#1F6FB2;--t:#E3F0FA}
+  #live-staff{--c:#6A4C9C;--t:#EFE9F7}
+  #live-camps{--c:#2F7D5B;--t:#E2F2EA}
+  #live-fire{--c:#C23B22;--t:#FBE6E1}
+  #live-civil{--c:#56606B;--t:#ECEEF1}
+  #live-rofr{--c:#8A5A2B;--t:#F5ECE1}
+  #live-patrol{--c:#0F7C86;--t:#DFF2F3}
   /* Measures list */
   .measures{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
   .measure{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
