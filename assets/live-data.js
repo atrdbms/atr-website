@@ -10,16 +10,14 @@
    The figures refresh on page load, every REFRESH_MIN minutes while
    the page is open, and when "Refresh" is pressed.
 
+   Tiger Monitoring and Staff details are kept in private sheets
+   (sign-in only), so the page shows their published figures instead.
+
    To change a source, edit SOURCES below. Columns are found by their
    header names, so moving columns in a sheet does not break this.
 ------------------------------------------------------------------- */
 (function () {
   const REFRESH_MIN = 5;
-
-  // Optional: link of the read-only summary web app (apps-script/PublicSummary.gs).
-  // It gives totals for the two staff-only modules (Tiger Monitoring, Staff details)
-  // whose sheets are private. Leave "" and those cards show the published figures.
-  const SUMMARY_URL = "";
 
   const SOURCES = {
     water:   { id: "1iV5L_I9GhqzINmQOFl_37LfdYpGsT3vhjuel3HTDeQE", gid: "1668714985" },
@@ -162,17 +160,6 @@
       const t = body(tot)[0] || [];
       card("patrol", { big: fmt(num(t[0])), label: "foot patrols logged (M-STrIPES)",
         lines: [["Distance patrolled", fmt(num(t[1]), 0) + " km"], ["Beats covered", fmt(groups(beats).length)]] });
-    },
-    async protected() {
-      // Tiger Monitoring and Staff details sheets are private; only totals from the
-      // optional read-only summary service are shown, never records.
-      if (!SUMMARY_URL) return;
-      const r = await fetch(SUMMARY_URL + (SUMMARY_URL.includes("?") ? "&" : "?") + "_=" + Date.now(), { method: "GET", cache: "no-store", credentials: "omit" });
-      const j = await r.json();
-      if (j.tiger) card("tiger", { big: fmt(j.tiger.individuals), label: "individual tigers identified on camera traps",
-        lines: [["Camera-trap records", fmt(j.tiger.records)]].concat(j.tiger.latest ? [["Latest record", j.tiger.latest]] : []) });
-      if (j.staff) card("staff", { big: fmt(j.staff.total), label: "staff on the ATR rolls",
-        lines: (j.staff.byDesignation || []).slice(0, 3).map((g) => [g[0], fmt(g[1])]) });
     },
   };
 
