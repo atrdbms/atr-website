@@ -219,9 +219,16 @@
   footer a{color:#F0B37A;text-decoration:none}
   footer ul{list-style:none}
   footer li{padding:3px 0}
-  footer .base{grid-column:1/-1;border-top:1px solid #3A352E;padding-top:14px;font-size:.8rem;color:#9C9385;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
-  footer .powered{color:#CFC7B9}
-  footer .powered strong{color:#F0B37A;font-weight:600}
+  footer .base{grid-column:1/-1;border-top:1px solid #3A352E;padding-top:14px;font-size:.8rem;color:#9C9385}
+  footer .official{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:6px;padding:18px 20px;border:1px solid #4A4238;border-top:3px solid #C9651A;border-radius:10px;background:linear-gradient(180deg,#26221D,#1F1C18);text-align:center}
+  footer .official img{width:56px;height:56px;object-fit:contain;flex:none}
+  footer .official .logo{border-radius:50%;background:#DBB127}
+  footer .official .emb{border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 2px #DBB127}
+  footer .official .logo{box-shadow:0 0 0 2px #F0B37A}
+  footer .official .lbl{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#9C9385;margin-bottom:4px}
+  footer .official .who{display:block;font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:700;color:#F0B37A;line-height:1.25}
+  footer .official .org{display:block;font-size:.8rem;color:#CFC7B9;margin-top:3px;letter-spacing:.02em}
+  @media (max-width:560px){footer .official{gap:10px;padding:14px 10px}footer .official img{width:40px;height:40px}footer .official .who{font-size:1rem}}
   footer .brandf{display:flex;gap:12px;align-items:center;margin-bottom:10px}
   footer .brandf img{width:48px;height:48px;border-radius:50%;background:#DBB127}
 
@@ -272,7 +279,7 @@
 
 <header class="top">
   <div class="wrap">
-    <img src="assets/telangana-emblem.png" alt="Government of Telangana emblem">
+    <img class="emb" src="assets/telangana-emblem.png" alt="Government of Telangana emblem">
     <div class="brand">
       <small>Official website</small>
       <h1>Amrabad Tiger Reserve</h1>
@@ -340,7 +347,12 @@
       <h4>Staff portal</h4>
       <ul><li><a href="https://atrdbms.github.io/atr-dbms/">ATR DBMS</a></li></ul>
     </div>
-    <div class="base"><span>© Amrabad Tiger Reserve, Telangana Forest Department. Figures from ATR monitoring and programme records, 2017 to 2026.</span><span class="powered">Powered by <strong>Field Director, Amrabad Tiger Reserve</strong></span></div>
+    <div class="official" role="contentinfo" aria-label="Powered by Field Director, Amrabad Tiger Reserve">
+      <img class="emb" src="assets/telangana-emblem.png" alt="Government of Telangana emblem">
+      <div><span class="lbl">Powered by</span><span class="who">Field Director, Amrabad Tiger Reserve</span><span class="org">Telangana Forest Department · Government of Telangana</span></div>
+      <img class="logo" src="assets/atr-logo.png" alt="Amrabad Tiger Reserve logo">
+    </div>
+    <div class="base">© Amrabad Tiger Reserve, Telangana Forest Department. Figures from ATR monitoring and programme records, 2017 to 2026.</div>
   </div>
 </footer>
 
