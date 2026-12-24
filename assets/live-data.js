@@ -25,7 +25,7 @@
     campsDpr:    { id: "1sFS9bRkFnqrS4IPnY9_iSrOwjoUwXeNBJxYrRMW4dCU", sheet: "BcampsDPR" },
     fire:    { id: "1xysK5-JTRzk79tnnEoYGSjugDB-YZk6U9gplzpysUC0", gid: "1317553652" },
     civil:   { id: "1zQYDFJ8cJNiZhuKysX9rHrJRUg--cde7or3h9hllRSQ", sheet: "works" },
-    rofr:    { api: "__API_URL__" },
+    rofr:    { api: "https://script.google.com/macros/s/AKfycbwFKc5798CXoGdth94v08pzv0AXYTaHFMvNJqOmKoAiKyYZ9CQzAClmQcJMtJrgZg6G/exec" },
     patrol:  { id: "1TYnTFCx0BiQYlaupeiTu2tK5TpNIPA4FTTgSgzCbVHA", gid: "0" },
   };
 
