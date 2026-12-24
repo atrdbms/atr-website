@@ -25,7 +25,7 @@
     campsDpr:    { id: "1sFS9bRkFnqrS4IPnY9_iSrOwjoUwXeNBJxYrRMW4dCU", sheet: "BcampsDPR" },
     fire:    { id: "1xysK5-JTRzk79tnnEoYGSjugDB-YZk6U9gplzpysUC0", gid: "1317553652" },
     civil:   { id: "1zQYDFJ8cJNiZhuKysX9rHrJRUg--cde7or3h9hllRSQ", sheet: "works" },
-    rofr:    { id: "13Km-9I035ix5Un9ob4tsLFg52CK0aGBa3WBLR8JQ96k", sheet: "ROFR" },
+    rofr:    { api: "https://script.google.com/macros/s/AKfycbwFKc5798CXoGdth94v08pzv0AXYTaHFMvNJqOmKoAiKyYZ9CQzAClmQcJMtJrgZg6G/exec" },
     patrol:  { id: "1TYnTFCx0BiQYlaupeiTu2tK5TpNIPA4FTTgSgzCbVHA", gid: "0" },
   };
 
@@ -141,15 +141,13 @@
         lines: top(groups(byType)).map((g) => [g[0], fmt(g[1])]).concat(sch.length ? [["Schemes", fmt(sch.length)]] : []) });
     },
     async rofr() {
-      const s = SOURCES.rofr, c = await cols(s, { id: ["ROFR_ID"], area: ["Area_acres", "Area"], hab: ["Habitation", "Village"], mandal: ["Mandal"] });
-      const [tot, hab, man] = await Promise.all([
-        gq(s, `select count(${c.id}), sum(${c.area})`),
-        gq(s, `select ${c.hab}, count(${c.id}) where ${c.hab} is not null group by ${c.hab}`),
-        gq(s, `select ${c.mandal}, count(${c.id}) where ${c.mandal} is not null group by ${c.mandal}`),
-      ]);
-      const t = body(tot)[0] || [];
-      card("rofr", { big: fmt(num(t[0])), label: "forest rights titles (RoFR)",
-        lines: [["Land under titles", fmt(num(t[1]), 1) + " acres"], ["Habitations", fmt(groups(hab).length)], ["Mandals", fmt(groups(man).length)]] });
+      // The RoFR sheet is Restricted. Its script gives out four totals only (atr-rofr/apps-script/Code.gs, getTotals).
+      const r = await fetch(SOURCES.rofr.api + "?action=getTotals", { cache: "no-store", credentials: "omit" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json(), t = j.data;
+      if (!t || !t.titles) throw new Error(j.message || j.error || "no totals");
+      card("rofr", { big: fmt(num(t.titles)), label: "forest rights titles (RoFR)",
+        lines: [["Land under titles", fmt(num(t.acres), 1) + " acres"], ["Habitations", fmt(num(t.habitations))], ["Mandals", fmt(num(t.mandals))]] });
     },
     async patrol() {
       // Latest month and latest year only (Month column is a date).
