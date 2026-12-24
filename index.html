@@ -37,6 +37,7 @@
   header.top .wrap{display:flex;align-items:center;gap:16px;padding:14px 0}
   header.top img{width:64px;height:64px;object-fit:contain}
   header.top .atr{border-radius:50%;background:#DBB127}
+  header.top .rising{border-radius:50%;box-shadow:0 0 0 1px var(--line)}
   .brand{flex:1}
   .brand small{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-dk);font-weight:700}
   .brand h1{font-size:clamp(1.3rem,3vw,2rem);font-weight:800}
@@ -241,6 +242,11 @@
     .hero{background-size:auto 112%;background-position:62% 0}
   }
   @media (max-width:520px){
+    header.top .wrap{gap:8px}
+    header.top img{width:42px;height:42px}
+    .brand small{font-size:.64rem;letter-spacing:.08em}
+    .brand h1{font-size:1.1rem}
+    .brand span{font-size:.78rem}
     .modules{grid-template-columns:repeat(2,1fr);gap:10px}
     .tile .label{padding:8px}
     .tile .label i{display:none}
@@ -280,6 +286,7 @@
 <header class="top">
   <div class="wrap">
     <img class="emb" src="assets/telangana-emblem.png" alt="Government of Telangana emblem">
+    <img class="rising" src="assets/telangana-rising.png" alt="Telangana Rising logo">
     <div class="brand">
       <small>Official website</small>
       <h1>Amrabad Tiger Reserve</h1>
@@ -349,6 +356,7 @@
     </div>
     <div class="official" role="contentinfo" aria-label="Powered by Field Director, Amrabad Tiger Reserve">
       <img class="emb" src="assets/telangana-emblem.png" alt="Government of Telangana emblem">
+      <img class="rising" src="assets/telangana-rising.png" alt="Telangana Rising logo">
       <div><span class="lbl">Powered by</span><span class="who">Field Director, Amrabad Tiger Reserve</span><span class="org">Telangana Forest Department · Government of Telangana</span></div>
       <img class="logo" src="assets/atr-logo.png" alt="Amrabad Tiger Reserve logo">
     </div>
